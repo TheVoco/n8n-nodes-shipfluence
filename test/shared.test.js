@@ -42,3 +42,15 @@ test('baseOf: trailing slashes go, the default is production', () => {
 	assert.equal(baseOf('https://staging.shipfluence.eu//'), 'https://staging.shipfluence.eu');
 	assert.equal(baseOf(undefined), 'https://www.shipfluence.eu');
 });
+
+test('the example schedule in tool errors has everything an import needs', () => {
+	const { EXAMPLE_SCHEDULE } = require('../dist/nodes/ShipFluence/ShipFluence.node.js');
+	const s = JSON.parse(EXAMPLE_SCHEDULE);
+	assert.equal(s.version, 1);
+	assert.equal(s.status, 'draft');
+	assert.ok(s.campaign.key && s.campaign.name);
+	const p = s.posts[0];
+	assert.ok(p.key && p.title);
+	const d = p.deliveries[0];
+	for (const k of ['platform', 'at', 'format', 'text']) assert.ok(d[k], k);
+});

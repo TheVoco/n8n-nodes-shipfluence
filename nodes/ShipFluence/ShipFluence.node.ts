@@ -13,6 +13,24 @@ import {
 import { baseOf, multipart, type Part } from './shared';
 
 /**
+ * The smallest valid schedule, added to the error when ShipFluence refuses one.
+ * An AI agent that fills in "Schedule (JSON)" sees no format anywhere else: with
+ * this it can correct itself on the next call.
+ */
+export const EXAMPLE_SCHEDULE = JSON.stringify({
+	version: 1,
+	status: 'draft',
+	campaign: { key: '2027-04-summer', name: 'Summer terrace', brand: 'my-brand' },
+	posts: [
+		{
+			key: 'terrace',
+			title: 'New terrace',
+			deliveries: [{ platform: 'facebook', at: '2027-04-10T10:00', format: 'text', text: 'Our new terrace is open.' }],
+		},
+	],
+});
+
+/**
  * Sends campaigns and brand profiles to ShipFluence:
  * POST /api/v1/import and POST /api/v1/brand (https://www.shipfluence.eu/docs/api-reference).
  * Programmatic, not declarative: both requests are multipart with the images
@@ -85,7 +103,7 @@ export class ShipFluence implements INodeType {
 				required: true,
 				default: '{\n  "version": 1,\n  "status": "draft",\n  "campaign": { "key": "", "name": "" },\n  "posts": []\n}',
 				description:
-					'One campaign\'s schedule file, as JSON. Use "status": "draft" so a person approves the posts in ShipFluence. Format: https://www.shipfluence.eu/docs/schedule-format.',
+					'One campaign\'s schedule file, as JSON: version 1, a campaign (key, name, brand) and posts, each with a key, a title and deliveries (platform, at, format, text). Use "status": "draft" so a person approves the posts in ShipFluence. Format: https://www.shipfluence.eu/docs/schedule-format.',
 				displayOptions: { show: { resource: ['campaign'], operation: ['import'] } },
 			},
 			{
@@ -222,6 +240,11 @@ export class ShipFluence implements INodeType {
 				const data = parseJson(res.body);
 				if (res.statusCode >= 400) {
 					const problems = Array.isArray(data.problems) ? (data.problems as string[]) : [];
+					if (resource === 'campaign' && problems.length) {
+						problems.push(
+							`A valid schedule looks like this (platforms: facebook, instagram, linkedin, threads, bluesky, wordpress; "at" is wall-clock time in the campaign's time zone): ${EXAMPLE_SCHEDULE}. Format: https://www.shipfluence.eu/docs/schedule-format`,
+						);
+					}
 					throw new NodeApiError(this.getNode(), data as JsonObject, {
 						itemIndex: i,
 						httpCode: String(res.statusCode),
