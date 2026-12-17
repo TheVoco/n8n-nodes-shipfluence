@@ -35,6 +35,16 @@ New to ShipFluence? Start with a [free 14-day trial](https://www.shipfluence.eu/
 
 Self-hosted n8n: **Settings → Community Nodes → Install**, and enter `n8n-nodes-shipfluence`.
 
+Since n8n 3, community nodes that n8n has not verified yet are switched off by default. Until this one is verified, start n8n with:
+
+```
+N8N_UNVERIFIED_PACKAGES_ENABLED=true
+```
+
+Once it is verified, it also appears in n8n Cloud's nodes panel, with nothing to install.
+
+<p align="center"><img src="https://www.shipfluence.eu/docs/n8n/nodes-panel.jpg" alt="The ShipFluence node in n8n's nodes panel: two actions and five triggers" width="720"></p>
+
 ## Credentials
 
 1. In ShipFluence, **Settings → API tokens**: create a token. Limit it to one brand if the workflow is for one brand.
