@@ -245,10 +245,14 @@ export class ShipFluence implements INodeType {
 							`A valid schedule looks like this (platforms: facebook, instagram, linkedin, threads, bluesky, wordpress; "at" is wall-clock time in the campaign's time zone): ${EXAMPLE_SCHEDULE}. Format: https://www.shipfluence.eu/docs/schedule-format`,
 						);
 					}
+					const message = typeof data.error === 'string' ? data.error : `ShipFluence answered ${res.statusCode}`;
+					// An AI agent reads only the message, never the description: as a tool
+					// (the node's type then ends in "Tool"), the problems go into the message.
+					const asTool = this.getNode().type.endsWith('Tool');
 					throw new NodeApiError(this.getNode(), data as JsonObject, {
 						itemIndex: i,
 						httpCode: String(res.statusCode),
-						message: typeof data.error === 'string' ? data.error : `ShipFluence answered ${res.statusCode}`,
+						message: asTool && problems.length ? `${message}\n${problems.join('\n')}` : message,
 						description: problems.length ? problems.join('\n') : undefined,
 					});
 				}
