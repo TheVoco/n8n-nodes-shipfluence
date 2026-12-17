@@ -4,6 +4,10 @@
   "description": "n8n nodes for ShipFluence: import social media campaigns, sync brand profiles, and trigger workflows on published, failed and imported events.",
   "license": "MIT",
   "homepage": "https://www.shipfluence.eu/docs/n8n",
+  "bugs": {
+    "url": "https://github.com/TheVoco/n8n-nodes-shipfluence/issues",
+    "email": "support@shipfluence.eu"
+  },
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -14,7 +18,8 @@
   ],
   "author": {
     "name": "TheVoĉo",
-    "email": "support@shipfluence.eu"
+    "email": "support@shipfluence.eu",
+    "url": "https://www.shipfluence.eu"
   },
   "repository": {
     "type": "git",
