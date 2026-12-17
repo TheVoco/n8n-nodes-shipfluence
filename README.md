@@ -1,9 +1,35 @@
+<p align="center">
+  <a href="https://www.shipfluence.eu">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheVoco/n8n-nodes-shipfluence/main/.github/assets/shipfluence-wordmark-on-dark.svg">
+      <img alt="ShipFluence" src="https://raw.githubusercontent.com/TheVoco/n8n-nodes-shipfluence/main/.github/assets/shipfluence-wordmark-on-light.svg" width="320">
+    </picture>
+  </a>
+</p>
+
+<h3 align="center"><code>git push</code> your marketing, from n8n.</h3>
+
+<p align="center">
+  <a href="https://www.shipfluence.eu">Website</a> ·
+  <a href="https://www.shipfluence.eu/docs/n8n">Docs</a> ·
+  <a href="https://www.shipfluence.eu/docs/api-reference">API reference</a> ·
+  <a href="https://www.shipfluence.eu/pricing">Pricing</a>
+</p>
+
 # n8n-nodes-shipfluence
 
-[n8n](https://n8n.io) nodes for [ShipFluence](https://www.shipfluence.eu): plan social media campaigns from a workflow, and run workflows when posts go out.
+[n8n](https://n8n.io) nodes for [ShipFluence](https://www.shipfluence.eu), which checks, schedules and
+publishes social campaigns to **Facebook Pages, Instagram, LinkedIn pages, Threads, Bluesky and
+WordPress**, for every brand you run.
 
-- **ShipFluence**: *Import a campaign* from a `schedule.json` (with its images from the item's binary data), and *Sync a brand profile* (guidelines, colours, logo, language, time zone, website).
+Let a workflow write the campaign: from a form, a spreadsheet, a product feed or an AI step. ShipFluence
+checks every post against each platform's rules, keeps it as a draft until a person approves it, and
+publishes it on time. Then let the trigger tell your other tools what went out.
+
+- **ShipFluence**: *Import a campaign* from a `schedule.json`, with its images from the item's binary data, and *Sync a brand profile* (guidelines, colours, logo, language, time zone, website). Dry run included.
 - **ShipFluence Trigger**: starts a workflow when a post is published or fails, a campaign is imported, posts wait for approval, or a channel needs reconnecting. It adds its webhook in ShipFluence when the workflow is turned on, removes it when it is turned off, and checks every request's signature.
+
+New to ShipFluence? Start with a [free 14-day trial](https://www.shipfluence.eu/sign-in), no card needed.
 
 ## Install
 
@@ -35,6 +61,16 @@ npm test        # builds, then runs test/
 ```
 
 Releases: `npm run release` tags a version; the Publish workflow publishes it to npm with provenance.
+
+## Support and security
+
+- Questions and bugs: [open an issue](https://github.com/TheVoco/n8n-nodes-shipfluence/issues), or email <support@shipfluence.eu>.
+- Security issues: please email <support@shipfluence.eu> instead of opening a public issue.
+- How ShipFluence stores tokens and data: <https://www.shipfluence.eu/docs/security>.
+
+## About
+
+ShipFluence is made by [TheVoĉo](https://www.thevoco.com), and hosted in the EU.
 
 ## License
 
