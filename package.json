@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-shipfluence",
+  "version": "0.1.0",
+  "description": "n8n nodes for ShipFluence: import social media campaigns, sync brand profiles, and trigger workflows on published, failed and imported events.",
+  "license": "MIT",
+  "homepage": "https://www.shipfluence.eu/docs/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "shipfluence",
+    "social media",
+    "campaigns",
+    "scheduling"
+  ],
+  "author": {
+    "name": "TheVoĉo",
+    "email": "support@shipfluence.eu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheVoco/n8n-nodes-shipfluence.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ShipFluenceApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ShipFluence/ShipFluence.node.js",
+      "dist/nodes/ShipFluence/ShipFluenceTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.4",
+    "eslint": "^9.32.0",
+    "n8n-workflow": "^3.6.2",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
